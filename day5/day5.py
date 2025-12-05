@@ -19,7 +19,6 @@ def readFile(filename):
 def task1(ranges, ingredients):
     sorted_range = sorted(ranges, key = lambda x: x[0])
     #print(sorted_range)
-
     sum = 0
     for ingredient in ingredients:
         i = 0
@@ -31,10 +30,23 @@ def task1(ranges, ingredients):
             
     return sum
 
+def task2(ranges):
+    sum = 0
+    pointer = 0
+    sorted_range = sorted(ranges, key = lambda x: x[0])
+    for range_i in sorted_range:
+        if range_i[0] > pointer:
+            sum += (range_i[1] - range_i[0]) + 1
+        elif range_i[1] > pointer:
+            sum += (range_i[1] - pointer) 
+        pointer = max([range_i[1],pointer])
+    return sum
+
 
 def main():
     ranges, ingredients = readFile("data.txt")
     print(task1(ranges,ingredients))
+    print(task2(ranges))
 
 
 
