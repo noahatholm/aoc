@@ -9,9 +9,8 @@ class Box:
     def __str__(self):
         return f"({self.x},{self.y},{self.z})"
 
-    @staticmethod
-    def distance(b1, b2):
-        return ((b1.x - b2.x)**2 + (b1.y - b2.y)**2 + (b1.z - b2.z)**2) ** 0.5
+    def distance(self, b):
+        return ((self.x - b.x)**2 + (self.y - b.y)**2 + (self.z - b.z)**2) ** 0.5
 
 
 
@@ -26,13 +25,13 @@ def readfile(filename):
     return boxes
 
 
-def find_connections(boxes):
+def find_edges(boxes):
     length = len(boxes)
     pairs = []
     for i in range(length):
         for j in range(i+1, length):
             pairs.append((boxes[i], boxes[j]))
-    return sorted(pairs, key=lambda e: Box.distance(e[0], e[1]))
+    return sorted(pairs, key=lambda e: e[0].distance(e[1]))
 
 
 
@@ -51,24 +50,23 @@ def task1(boxes):
                 connected.update(get_connected(c))
 
         return connected
-    connections = find_connections(boxes)[:1000]
+    connections = find_edges(boxes)[:1000]
     seen = []
     circuits = sorted([len(get_connected(c)) for c in connections])[-3:]
     return circuits[0] * circuits[1] * circuits[2]
 
 
 def task2(boxes):
-    connections = find_connections(boxes)
+    connections = find_edges(boxes)
     unvisited = set(boxes)
     i = 0
     while(len(unvisited) > 0):
         if connections[i][0] in unvisited:
             unvisited.remove(connections[i][0])
-        elif connections[i][1] in unvisited:
+        if connections[i][1] in unvisited:
             unvisited.remove(connections[i][1])
         i+=1
     return connections[i-1][0].x * connections[i-1][1].x
-
 
 
 def main():
