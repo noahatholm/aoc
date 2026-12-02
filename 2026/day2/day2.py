@@ -40,6 +40,7 @@ def task2(program: str,repeated_phrase: str = "roygbv") -> str:
     return "".join((sorted(list(program), key=lambda c: rank[c],reverse=True)))
 
 #O(n)
+#Yes i know u could actually compute the distance here and prob halves the time but its still O(n)
 def task2_improved(program:str, repeated_phrase: str = "roygbv") -> str:
     new_prog = ""
     count = Counter(program)
