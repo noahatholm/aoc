@@ -14,7 +14,7 @@ def construct_postion_map(repeating_phrase: str = "roygbv") -> dict[tuple[str,st
         for j, g in enumerate(shifted_phrase):
             map[(c,g)] = j + 1
         shifted_phrase = shifted_phrase[1:] + shifted_phrase[0]
-
+    print(len(map))
 
     return map
             
