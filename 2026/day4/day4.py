@@ -6,7 +6,7 @@ def read_file(filename: str = "day4.txt") -> list[str]:
 
 
 def is_repeating_pattern(s: str, n: int) -> bool:
-    # Store the resolved pattern characters (None means still a wildcard)
+    #Store the resolved pattern characters (None means still a wildcard)
     pattern = [None] * n
 
     for i, char in enumerate(s):
