@@ -27,10 +27,6 @@ def parse_locations(locations: list[str]) -> tuple[list[tuple[str,int,int]],list
 
 
 
-def readfile_v2(filename: str = "day7.txt"):
-    with open(filename) as f:
-        return lin(f.read().split("\n"))
-
 def task1(hardcoded: list[tuple[str,int,int]],relative: list[tuple[str,str,str,int,int]|tuple[str,str,str,str]]) -> tuple[int,int]:
     locations = {}
     queue = deque(relative)
@@ -51,7 +47,7 @@ def task1(hardcoded: list[tuple[str,int,int]],relative: list[tuple[str,str,str,i
                 continue
             if item[1] in locations: #Can also work backwards to find target
                 x,y = locations[item[1]]
-                locations[item[2]] = (x - item[3], -y - item[4])
+                locations[item[2]] = (x - item[3], y - item[4])
                 continue
         if item[0] == "BETWEEN":
             if item[2] in locations and item[3] in locations:
