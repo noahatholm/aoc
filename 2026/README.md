@@ -13,6 +13,6 @@ This year my goal is to actually complete all 12 days
 | 7 | ⭐ ⭐ |
 | 8 | ⭐ ⭐ |
 | 9 | ⭐ ⭐ |
-| 10 | |
+| 10 |⭐ ⭐ |
 | 11 | |
 | 12 | |
